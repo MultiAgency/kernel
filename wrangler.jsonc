@@ -1,0 +1,7 @@
+{
+  "name": "jobs",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "ratelimits": [{ "name": "CALLERS", "namespace_id": "4183", "simple": { "limit": 30, "period": 60 } }]
+}

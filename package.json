@@ -1,0 +1,27 @@
+{
+  "name": "@multiagency/kernel",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc",
+    "read": "node scripts/read.mts",
+    "verify": "node scripts/verify.mts",
+    "serve": "wrangler dev --port 4183",
+    "demo": "node scripts/demo.mts"
+  },
+  "dependencies": {
+    "effect": "4.2.2",
+    "markdown-it": "15.2.2",
+    "viem": "2.58.15"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  }
+}
