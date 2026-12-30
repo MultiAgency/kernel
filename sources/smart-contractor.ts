@@ -238,10 +238,11 @@ export const read = async (link: string, signal?: AbortSignal): Promise<Readonly
 
 /**
  * smart-contractor's own contracts on Base Sepolia. Anyone can deploy a contract that says it paid,
- * so only these are believed: the account that holds customers' budgets, and its escrow.
+ * so only these are believed: the account that holds customers' budgets now, and its escrow.
+ * A payment through an earlier pair reads as `transferred`.
  */
-const ACCOUNT = "0x12ab1bd2feb69bf71eac6629ea7b18ea49adeb91";
-const ESCROW = "0x27dcd0de1bf47f84288b9010703435eb72a3cfe4";
+const ACCOUNT = "0x448fd909aabe29bcc9735760b59fb7e616523df4";
+const ESCROW = "0xae87d6d8b5086224c225e2624be677d0c434ad65";
 
 const contracts = [
   { address: ACCOUNT, abi: parseAbi([

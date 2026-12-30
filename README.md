@@ -63,7 +63,7 @@ npm test && npm run typecheck
 
 npm run read -- https://github.com/agency-builder/toolkit    # its smart-contractor jobs
 npm run read -- https://github.com/agency-builder/toolkit/issues/1  # the issue on its own
-npm run read -- eip155:84532:0x27dcd0de1BF47f84288b9010703435eB72A3Cfe4/5  # its job in the ERC-8183 escrow
+npm run read -- eip155:84532:0x27dcd0de1BF47f84288b9010703435eB72A3Cfe4/5  # its job in the ERC-8183 escrow used then
 
 npm run verify -- https://github.com/agency-builder/toolkit  # its payments, checked on-chain
 
@@ -180,7 +180,8 @@ One worker can do many jobs for the same fee. For a payment to be `verified`, th
 name the worker and amount, USDC must record the transfer from escrow, and smart-contractor's
 account must release the fee for this job, in that order in one transaction. If the record names
 a provider, a build fee or an escrow job, the payout must agree with each of them. The reader checks
-the three contract addresses. Each payout or refund must have its own USDC transfer, including
+the three contract addresses, and believes only the account and escrow smart-contractor uses
+now: a payment through an earlier pair can reach only `transferred`. Each payout or refund must have its own USDC transfer, including
 those the source didn't report. A job cannot be both paid and refunded. A later settlement
 must agree with the original payout. It cannot on its own establish what a transfer paid for.
 
@@ -323,12 +324,12 @@ npx wrangler secret put GITHUB_TOKEN
 
 - Only accepted, expired, open and closed jobs have been read live, and only payouts, not refunds
   or splits.
-- Of the 14 payments smart-contractor reported on 2026-12-29, five read `verified` on-chain, all
-  payouts from its current escrow. The other nine read `transferred`: six paid from two earlier
-  escrows, and three write or starter fees paid without one. The mismatches are tested only with
-  altered copies of one of them.
+- No live payment reads `verified` yet. smart-contractor moved to new contracts on 2026-12-29, and
+  nothing has been paid through them. The nine payments two of its repositories reported on
+  2026-12-30 all read `transferred`. `verified` and the mismatches are tested only with altered
+  copies of one real payment.
 - NEAR Agent Market is mapped from its docs, not from a live job.
-- `step` allows every move made by the five finished jobs in smart-contractor's escrow
+- `step` allows every move made by the first five jobs in smart-contractor's previous escrow
   (`tests/replay.test.ts`), but all five went straight from hired to accepted. Changes,
   rejection and expiry are tested only with made-up jobs. Disputes have statuses but no moves.
 - smart-contractor's `deadline` and `sameAs` have been read live only on jobs already accepted or

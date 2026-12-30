@@ -3,9 +3,10 @@ import { test } from "node:test";
 import { verifyBatch, verifyPayments } from "../sources/index.ts";
 import type { Job } from "../types/job.ts";
 
-// smart-contractor's payment for toolkit job 1, as Base Sepolia recorded it on 2026-12-16.
+// smart-contractor's payment for toolkit job 1, as Base Sepolia recorded it on 2026-12-16,
+// moved to the contracts it has used since 2026-12-29.
 const CHAIN = "eip155:84532";
-const [ACCOUNT, ESCROW, USDC] = ["0x12ab1bd2feb69bf71eac6629ea7b18ea49adeb91", "0x27dcd0de1bf47f84288b9010703435eb72a3cfe4", "0x036cbd53842c5426634e7929541ec2318f3dcf7e"];
+const [ACCOUNT, ESCROW, USDC] = ["0x448fd909aabe29bcc9735760b59fb7e616523df4", "0xae87d6d8b5086224c225e2624be677d0c434ad65", "0x036cbd53842c5426634e7929541ec2318f3dcf7e"];
 const [CUSTOMER, WORKER] = ["0x6e9490a23b1e395eacad70281c94d37bba40934f", "0xf1fa6097557118aaa2d804f619d392180d7efc9d"];
 const HASH = "0x034fb66506062671c84922bff537463f51ad3df2e69d6b932f0127f35845b2a3";
 const KEY = "213a9f8471e79ec568cc5f591c770ba746dc47e9995f67a632ee89c1a9e3b2fb";
@@ -68,7 +69,7 @@ const verify = async (over: Partial<Job> | readonly Job[] = {}, world: World = {
 };
 const paying = (over: Partial<typeof payment>) => ({ payments: [{ ...payment, ...over }] });
 
-test("a real payment is verified, for its own job, in two requests", async () => {
+test("a payment through the current escrow is verified, for its own job, in two requests", async () => {
   assert.deepEqual(await verify(), { results: ["verified"], reason: "the escrow paid that amount to that account for this job", requests: 2 });
 });
 
@@ -127,6 +128,12 @@ test("a contract that only says it's smart-contractor's proves nothing about the
   const stranger = `0x${"9".repeat(40)}`;
   assert.deepEqual((await verify({}, { logs: [payout, transfer, { ...release, address: stranger }] })).results, ["transferred"]);
   assert.deepEqual((await verify({}, { logs: [{ ...payout, address: stranger }, transfer, release] })).results, ["mismatched"]);
+});
+
+test("a payment through an earlier escrow shows only that the money moved", async () => {
+  const [oldAccount, oldEscrow] = ["0x12ab1bd2feb69bf71eac6629ea7b18ea49adeb91", "0x27dcd0de1bf47f84288b9010703435eb72a3cfe4"];
+  const logs = [{ ...payout, address: oldEscrow }, { ...transfer, topics: [transfer.topics[0], word(oldEscrow), word(WORKER)] }, { ...release, address: oldAccount }];
+  await withWorld([job], { logs }, async () => assert.equal((await verifyPayments(job))[0].result, "transferred"));
 });
 
 test("money that moved once isn't evidence for two payments, and money that moved twice is", async () => {

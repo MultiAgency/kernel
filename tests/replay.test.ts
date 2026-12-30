@@ -4,7 +4,7 @@ import { Result } from "effect";
 import { type JobEvent, step } from "../src/lifecycle.ts";
 import type { Job } from "../types/job.ts";
 
-// Every job in smart-contractor's Base Sepolia escrow, from the events the contract emitted, as read
+// The first five jobs in the Base Sepolia escrow smart-contractor used until 2026-12-29, from the events it emitted, as read
 // 2026-12-22 on base-sepolia.blockscout.com. One client account hires for every customer and judges the work.
 const CHAIN = "eip155:84532";
 const ESCROW = `${CHAIN}:0x27dcd0de1bf47f84288b9010703435eb72a3cfe4`;
